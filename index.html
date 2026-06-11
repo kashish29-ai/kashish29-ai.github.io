@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kashish Sablok · Security & AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Serif for headings: Playfair Display (bold, elegant) + Sans for body: Inter (clean, modern) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #F6F8FA;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      color: #0E1B2C;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* smooth scroll offset for sticky header */
+    html {
+      scroll-padding-top: 80px;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E9EDF2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B9C4D0;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8F9EAF;
+    }
+
+    /* keyframe animations - subtle only */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(30, 91, 168, 0.2); }
+      50% { box-shadow: 0 0 0 5px rgba(30, 91, 168, 0); }
+    }
+    @keyframes slideIn {
+      0% { opacity: 0; transform: translateX(-6px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .animate-fade {
+      animation: fadeUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+    .card-hover {
+      transition: all 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px -12px rgba(14, 27, 44, 0.08);
+      border-color: #C9D8E6 !important;
+      position: relative;
+      z-index: 20;
+    }
+    /* project-name hover popup (description + impact) */
+    .proj-name {
+      position: relative;
+      display: inline-block;
+      cursor: help;
+    }
+    .proj-name .proj-popup {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 10px;
+      z-index: 200;
+      width: 300px;
+      max-width: 80vw;
+      background: #0E1B2C;
+      color: #E6EDF5;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 1.55;
+      letter-spacing: 0;
+      text-align: left;
+      box-shadow: 0 18px 40px -10px rgba(14, 27, 44, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      pointer-events: none;
+    }
+    .proj-name .proj-popup::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 24px;
+      border: 7px solid transparent;
+      border-bottom-color: #0E1B2C;
+    }
+    .proj-name:hover .proj-popup {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .proj-popup .pop-label {
+      display: block;
+      color: #7FB2E8;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .proj-popup .pop-gap {
+      display: block;
+      height: 12px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .proj-name .proj-popup { transition: none; }
+    }
+    .btn-transition {
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s;
+    }
+    .btn-transition:active {
+      transform: translateY(0);
+    }
+    .status-pulse {
+      animation: softPulse 2s infinite ease-in-out;
+    }
+    .timeline-dot {
+      transition: transform 0.2s ease;
+    }
+    .section-fade {
+      animation: fadeUp 0.5s cubic-bezier(0.22, 0.98, 0.48, 1) both;
+    }
+    /* uniform typography across all project cards */
+    #projects .card-hover { display: flex; flex-direction: column; }
+    #projects .card-hover h3 {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      line-height: 1.3 !important;
+      margin: 12px 0 8px !important;
+      color: #0E1B2C !important;
+    }
+    #projects .card-hover > p {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      color: #3D4F63 !important;
+      line-height: 1.55 !important;
+      margin: 0 0 4px !important;
+    }
+    /* impact strip (the #E8F0F9 box) */
+    #projects .card-hover > div[style*="E8F0F9"] {
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+      font-size: 13px !important;
+      color: #2C3E50 !important;
+      line-height: 1.5 !important;
+    }
+    /* tech tags */
+    #projects .card-hover > div:last-child { display: flex; gap: 8px; flex-wrap: wrap; }
+    #projects .card-hover > div:last-child span {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace !important;
+      font-size: 10px !important;
+      font-weight: 400 !important;
+      color: #3D4F63 !important;
+      background: #F6F8FA !important;
+      border: 1px solid #DDE5EC !important;
+      border-radius: 16px !important;
+      padding: 4px 12px !important;
+    }
+    /* ───────── dark mode ─────────
+       palette:
+         bg #0B1220 · surface #16233A · raised #1E2E47 · border #2A3B55
+         text #E6EDF5 / #AEBED2 / #93A4B8 · accent #6BA5E7 · heading #9CC0F0 */
+    body.dark { background-color: #0B1220 !important; color: #E6EDF5 !important; }
+    body.dark a { color: inherit; }
+
+    /* surfaces (cards, header, footer) */
+    body.dark [style*="background: white"],
+    body.dark [style*="background:#FFFFFF"],
+    body.dark [style*="background: #FFFFFF"] { background: #16233A !important; }
+    body.dark header[style*="rgba(255,255,255"] { background: rgba(11,18,32,0.92) !important; }
+    body.dark [style*="background: #F6F8FA"],
+    body.dark [style*="background:#F6F8FA"] { background: #1E2E47 !important; }
+    body.dark [style*="background: #E8F0F9"] { background: #1B2B45 !important; }
+    body.dark [style*="background: #DDE5EC"] { background: #2A3B55 !important; }
+
+    /* text tiers */
+    body.dark [style*="color: #102A56"] { color: #9CC0F0 !important; }
+    body.dark [style*="color: #0E1B2C"] { color: #E6EDF5 !important; }
+    body.dark [style*="color: #2C3E50"] { color: #CBD7E6 !important; }
+    body.dark [style*="color: #3D4F63"] { color: #AEBED2 !important; }
+    body.dark [style*="color: #4A5C73"] { color: #AEBED2 !important; }
+    body.dark [style*="color: #5F6E82"] { color: #9FB0C4 !important; }
+    body.dark [style*="color: #6B7C8F"] { color: #93A4B8 !important; }
+
+    /* accent blue → brighter so it reads on dark (eyebrows, links, names) */
+    body.dark [style*="color: #1E5BA8"] { color: #6BA5E7 !important; }
+
+    /* borders */
+    body.dark [style*="border: 1px solid #DDE5EC"],
+    body.dark [style*="border:1px solid #DDE5EC"],
+    body.dark [style*="border: 1px solid #E2E9F0"],
+    body.dark [style*="border:1px solid #E2E9F0"] { border-color: #2A3B55 !important; }
+    body.dark [style*="border-bottom: 1px solid #DDE5EC"] { border-bottom-color: #2A3B55 !important; }
+    body.dark [style*="border: 1px solid #CDEBD8"] { border-color: #1E4631 !important; }
+
+    /* monogram keeps inverted look */
+    body.dark [style*="background: #0E1B2C"] { background: #1E5BA8 !important; }
+
+    /* category badges — tint to belong in dark instead of bright stickers */
+    body.dark [style*="background: #E9F6EE"] { background: #14301F !important; }   /* green soft  */
+    body.dark [style*="color: #15803D"]      { color: #5DD89A !important; }        /* green text  */
+    body.dark [style*="background: #FDEAEA"] { background: #3A1B1B !important; }   /* red soft    */
+    body.dark [style*="color: #B91C1C"]      { color: #F2918E !important; }        /* red text    */
+    body.dark [style*="background: #FDF3E3"] { background: #33280F !important; }   /* amber soft  */
+    body.dark [style*="color: #B45309"]      { color: #E8B25E !important; }        /* amber text  */
+    body.dark [style*="background: #FEF0E7"] { background: #3A2417 !important; }   /* orange soft */
+    body.dark [style*="color: #C2410C"]      { color: #F0A06B !important; }        /* orange text */
+
+    /* project cards: #projects rules outrank generic dark rules, so re-state them */
+    body.dark #projects .card-hover h3 { color: #E6EDF5 !important; }
+    body.dark #projects .card-hover > p { color: #AEBED2 !important; }
+    body.dark #projects .card-hover > div[style*="E8F0F9"] { color: #C7D6EA !important; }
+    body.dark #projects .card-hover > div:last-child span {
+      color: #AEBED2 !important; background: #1E2E47 !important; border-color: #2A3B55 !important;
+    }
+
+    /* dark popups already dark — lift them above the dark cards */
+    body.dark .proj-name .proj-popup { background: #060B14 !important; }
+    body.dark .proj-name .proj-popup::before { border-bottom-color: #060B14 !important; }
+
+    /* theme toggle button in dark */
+    body.dark #themeToggle { background: #16233A !important; border-color: #2A3B55 !important; color: #FBBF24 !important; }
+
+    /* contact buttons (footer) — identical style, theme-aware */
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.01em;
+      color: #1E5BA8; text-decoration: none;
+      border: 1px solid #DDE5EC; border-radius: 8px;
+      padding: 8px 16px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+    .contact-btn:hover { background: #E8F0F9; border-color: #1E5BA8; transform: translateY(-1px); }
+    body.dark .contact-btn { color: #6BA5E7; border-color: #2A3B55; }
+    body.dark .contact-btn:hover { background: #1B2B45; border-color: #6BA5E7; }
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade, .section-fade, .status-pulse {
+        animation: none !important;
+      }
+      .card-hover:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- sticky header -->
+<header style="position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #DDE5EC;">
+  <div style="max-width: 1120px; margin: 0 auto; padding: 0 28px; display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 20px;">
+    <!-- logo / monogram -->
+    <a href="#" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+      <span style="font-family: 'Inter', monospace; font-weight: 700; font-size: 14px; letter-spacing: 0.02em; background: #0E1B2C; color: white; border-radius: 8px; padding: 7px 12px;">KS</span>
+      <span style="font-weight: 600; font-size: 16px; color: #0E1B2C; letter-spacing: -0.2px;">Kashish Sablok</span>
+    </a>
+    <!-- nav links -->
+    <nav style="display: flex; gap: 24px; align-items: center;">
+      <a href="#about" style="text-decoration: none; font-size: 0.9rem; font-weight: 500; color: #3D4F63; transition: color 0.2s;">About</a>
+      <a href="#experience" style="text-decoration: none; font-size: 0.9rem; font-weight: 500; color: #3D4F63; transition: color 0.2s;">Experience</a>
+      <a href="#projects" style="text-decoration: none; font-size: 0.9rem; font-weight: 500; color: #3D4F63; transition: color 0.2s;">Projects</a>
+      <a href="#skills" style="text-decoration: none; font-size: 0.9rem; font-weight: 500; color: #3D4F63; transition: color 0.2s;">Skills</a>
+      <a href="#achievements" style="text-decoration: none; font-size: 0.9rem; font-weight: 500; color: #3D4F63; transition: color 0.2s;">Achievements</a>
+      <button id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme" style="display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #DDE5EC; background: #FFFFFF; color: #3D4F63; font-size: 16px; line-height: 1; cursor: pointer; padding: 0; transition: background 0.2s, border-color 0.2s, color 0.2s;">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 48px 28px 88px;">
+  
+  <!-- HERO + ABOUT section integrated: Name, role, summary, status -->
+  <section id="about" class="section-fade" style="margin-bottom: 64px;">
+    <!-- status badge -->
+    <div style="display: inline-flex; align-items: center; gap: 8px; background: #E9F6EE; border: 1px solid #CDEBD8; border-radius: 32px; padding: 5px 16px; margin-bottom: 28px;">
+      <span style="width: 8px; height: 8px; background: #15803D; border-radius: 50%; display: inline-block;" class="status-pulse"></span>
+      <span style="font-family: 'Inter', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: #15803D;">OPEN TO OPPORTUNITIES</span>
+    </div>
+    <!-- main name + serif heading -->
+    <h1 style="font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 48px); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: #102A56; margin: 0 auto 20px; max-width: 880px; text-align: center;">
+      Think like an attacker,<br>
+      <span style="color: #102A56;">report like an auditor.</span>
+    </h1>
+    <!-- summary block (expanded) -->
+    <div style="background: white; border-left: 4px solid #1E5BA8; border-radius: 12px; padding: 24px 28px; margin-bottom: 40px; box-shadow: 0 4px 12px rgba(0,0,0,0.02);">
+      <p style="font-size: 1rem; line-height: 1.65; color: #2C3E50;">I'm <strong style="color: #0E1B2C;">Kashish Sablok</strong> — a cybersecurity engineer specializing in application security, vulnerability assessment, and GRC. I find and validate security flaws across web apps, APIs, and cloud platforms, build security tooling, and help teams remediate in line with ISO 27001, SOC 2, NIST, and OWASP standards. With a development background in React, JavaScript, and Python, I bridge development, operations, and compliance — keeping organizations secure and audit-ready.</p>
+    </div>
+    <!-- stats row -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: #DDE5EC; border: 1px solid #DDE5EC; border-radius: 16px; overflow: hidden; margin-bottom: 48px;">
+      <div style="background: white; padding: 20px 18px;"><span style="font-family: 'Inter', monospace; font-size: 28px; font-weight: 700; color: #0E1B2C;">1.7<span style="font-size: 14px; color: #6B7C8F;"> yrs</span></span><div style="font-size: 13px; color: #6B7C8F; margin-top: 4px;">Professional experience</div></div>
+      <div style="background: white; padding: 20px 18px;"><span style="font-family: 'Inter', monospace; font-size: 28px; font-weight: 700; color: #0E1B2C;">30+</span><div style="font-size: 13px; color: #6B7C8F; margin-top: 4px;">Vulnerabilities reported</div></div>
+      <div style="background: white; padding: 20px 18px;"><span style="font-family: 'Inter', monospace; font-size: 28px; font-weight: 700; color: #0E1B2C;">6</span><div style="font-size: 13px; color: #6B7C8F; margin-top: 4px;">Projects delivered</div></div>
+      <div style="background: white; padding: 20px 18px;"><span style="font-family: 'Inter', monospace; font-size: 28px; font-weight: 700; color: #0E1B2C;">3</span><div style="font-size: 13px; color: #6B7C8F; margin-top: 4px;">Certifications earned</div></div>
+    </div>
+    <!-- focus cards -->
+    <div style="margin-top: 16px;">
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #0E1B2C; margin-bottom: 20px;">Core competencies</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+        <div class="card-hover" style="background: white; border: 1px solid #DDE5EC; border-top: 3px solid #1E5BA8; border-radius: 14px; padding: 24px;"><div style="font-weight: 700; font-size: 18px; margin-bottom: 10px;">Application Security</div><div style="font-size: 14px; color: #4A5C73;">Vulnerability assessments, web app pentests, OWASP Top 10, CVSS scoring & remediation.</div></div>
+        <div class="card-hover" style="background: white; border: 1px solid #DDE5EC; border-top: 3px solid #1E5BA8; border-radius: 14px; padding: 24px;"><div style="font-weight: 700; font-size: 18px; margin-bottom: 10px;">AI × Security</div><div style="font-size: 14px; color: #4A5C73;">Prompt engineering, LLM red-teaming, AI-assisted vulnerability triage and automation.</div></div>
+        <div class="card-hover" style="background: white; border: 1px solid #DDE5EC; border-top: 3px solid #1E5BA8; border-radius: 14px; padding: 24px;"><div style="font-weight: 700; font-size: 18px; margin-bottom: 10px;">GRC & Compliance</div><div style="font-size: 14px; color: #4A5C73;">ISO 27001, SOC 2, NIST, risk registers, control mapping, and audit readiness.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK EXPERIENCE section (professional history) -->
+  <section id="experience" class="section-fade" style="margin-bottom: 80px;">
+    <div style="margin-bottom: 32px;">
+      <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #1E5BA8; font-weight: 600;">§ 01 — Career path</span>
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #0E1B2C; margin-top: 6px;">Work experience</h2>
+      <p style="color: #6B7C8F; max-width: 520px;">1.7+ years across security engineering & IoT development</p>
+    </div>
+    <div style="position: relative; padding-left: 28px;">
+      <div style="position: absolute; left: 8px; top: 8px; bottom: 12px; width: 2px; background: #DDE5EC;"></div>
+      <!-- Experience 1: Centralogic -->
+      <div style="position: relative; margin-bottom: 44px;">
+        <div style="position: absolute; left: -26px; top: 6px; width: 16px; height: 16px; background: #1E5BA8; border: 3px solid #E8F0F9; border-radius: 50%;"></div>
+        <div class="card-hover" style="background: white; border: 1px solid #DDE5EC; border-radius: 20px; padding: 26px 28px;">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+            <div><span style="font-family: monospace; font-size: 11px; color: #1E5BA8; font-weight: 600;">EXP-02</span><h3 style="font-size: 20px; font-weight: 700; margin: 4px 0 2px;">Software Engineer — Application Security</h3><div style="font-weight: 500; color: #2C3E50;">Centralogic</div></div>
+            <div style="text-align: right;"><span style="font-family: monospace; font-size: 13px; color: #3D4F63;">Jan 2025 — Present</span><div style="font-size: 12px; color: #6B7C8F;">1 yr 5 mos</div><span style="display: inline-block; margin-top: 6px; background: #E9F6EE; color: #15803D; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px;">CURRENT</span></div>
+          </div>
+          <ul style="margin: 16px 0 20px 20px; color: #3D4F63; font-size: 0.9rem; line-height: 1.65; display: flex; flex-direction: column; gap: 10px;">
+            <li>Performed Vulnerability Assessments and Penetration Testing (VAPT) on multiple web applications and APIs, identifying security vulnerabilities aligned with OWASP Top 10 and industry best practices.</li>
+            <li>Conducted manual and automated security testing using Burp Suite, validating findings with detailed proof-of-concept, risk ratings, business impact, and remediation recommendations.</li>
+            <li>Executed secure code reviews for React and JavaScript-based applications, identifying authentication, authorization, input validation, and client-side security weaknesses.</li>
+            <li>Supported Governance, Risk, and Compliance (GRC) initiatives by mapping security controls to ISO 27001, SOC 2, NIST, and CIS frameworks and assisting with control implementation and audit readiness activities.</li>
+            <li>Developed Python-based automation solutions to streamline vulnerability analysis, report generation, security control validation, and security assessment workflows.</li>
+            <li>Collaborated with development teams to perform vulnerability remediation verification, secure SDLC reviews, and security best-practice implementation.</li>
+            <li>Contributed to AI-assisted security initiatives by integrating LLM-based workflows for vulnerability triage, remediation guidance generation, and security documentation support.</li>
+            <li>Prepared detailed security assessment reports including CVSS scoring, risk categorization, technical findings, reproduction steps, and mitigation guidance for stakeholders and clients.</li>
+            <li>Participated in threat modeling, API security reviews, security architecture discussions, and application hardening activities to improve overall security posture.</li>
+          </ul>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Application Security</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">VAPT</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Burp Suite</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">OWASP Top 10</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">API Security</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Python</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Secure Code Review</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">ISO 27001</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">SOC 2</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">NIST</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">GRC</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">CVSS</span>
+          </div>
+        </div>
+      </div>
+      <!-- Experience 2: Cognifront Intern -->
+      <div style="position: relative; margin-bottom: 20px;">
+        <div style="position: absolute; left: -26px; top: 6px; width: 16px; height: 16px; background: white; border: 3px solid #DDE5EC; border-radius: 50%;"></div>
+        <div class="card-hover" style="background: white; border: 1px solid #DDE5EC; border-radius: 20px; padding: 26px 28px;">
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+            <div><span style="font-family: monospace; font-size: 11px; color: #1E5BA8; font-weight: 600;">EXP-01</span><h3 style="font-size: 20px; font-weight: 700; margin: 4px 0 2px;">IoT & Robotics Intern</h3><div style="font-weight: 500;">Cognifront</div></div>
+            <div><span style="font-family: monospace; font-size: 13px;">Dec 2023 — Jan 2024</span><div style="font-size: 12px; color: #6B7C8F;">2 mos</div></div>
+          </div>
+          <ul style="margin: 16px 0 20px 20px; color: #3D4F63; font-size: 0.9rem; line-height: 1.65; gap: 8px; display: flex; flex-direction: column;">
+            <li>Developed and tested IoT-based solutions using microcontrollers, sensors, and actuators for real-time monitoring and automation use cases.</li>
+            <li>Worked on robotics projects involving sensor integration, motor control, and hardware-software communication.</li>
+            <li>Implemented device communication using IoT protocols and serial interfaces for data collection and remote device management.</li>
+            <li>Assisted in hardware prototyping, circuit testing, troubleshooting, and system integration to improve reliability and performance of IoT and robotic systems.</li>
+          </ul>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">IoT</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Robotics</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Arduino</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Embedded Systems</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Sensors</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Microcontrollers</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Automation</span>
+            <span style="font-family: monospace; font-size: 11px; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 20px; padding: 4px 12px;">Hardware Integration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION (added by precedence) -->
+  <section id="education" class="section-fade" style="margin-bottom: 80px;">
+    <div style="margin-bottom: 28px;">
+      <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #1E5BA8; font-weight: 600;">§ 02 — Academics</span>
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #0E1B2C; margin-top: 6px;">Education</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+      <div class="card-hover" style="background: white; border-radius: 18px; border: 1px solid #DDE5EC; padding: 24px;"><div style="font-weight: 700; font-size: 18px;">B.E. Computer Engineering</div><div style="color: #1E5BA8; margin: 6px 0;">Guru Gobind Sign College Of Engineering and Research Centre</div><div style="font-size: 14px; color: #5F6E82;">Graduated 2025 .Nashik</div></div>
+      <div class="card-hover" style="background: white; border-radius: 18px; border: 1px solid #DDE5EC; padding: 24px;"><div style="font-weight: 700; font-size: 18px;">HSC</div><div style="color: #1E5BA8; margin: 6px 0;">Shri Ramkrsihna Education Foundation </div><div style="font-size: 14px; color: #5F6E82;">Graduated 2021 .Nagar</div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS section (Selected Work) -->
+  <section id="projects" class="section-fade" style="margin-bottom: 80px;">
+    <div style="margin-bottom: 28px;">
+      <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #1E5BA8; font-weight: 600;">§ 03 — Engineering artifacts</span>
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #0E1B2C; margin-top: 6px;">Key projects</h2>
+      <p style="color: #6B7C8F;">Security automation, GRC platforms & AI tools shipped to production</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 22px;">
+      <!-- AutoVA -->
+      <div class="card-hover" style="background: white; border-radius: 20px; border: 1px solid #DDE5EC; padding: 24px; display: flex; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #6B7C8F;">PRJ-06</span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #FDEAEA; color: #B91C1C; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 30px;">AppSec</span></div><h3 style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; color: #0E1B2C;"><span class="proj-name">AutoVA<span class="proj-popup"><span class="pop-label">Description</span>Automated vulnerability assessment platform that captures backend endpoints via a custom proxy extension, classifies discovered assets, runs security tests automatically, and generates full assessment reports — findings, severity, evidence, and remediation.<span class="pop-gap"></span><span class="pop-label">Impact</span>Cut manual testing effort and standardized VA reporting across web apps and APIs.</span></span></h3><p style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 400; color: #3D4F63; line-height: 1.55; margin: 0 0 14px;">Automated vulnerability assessment platform: custom proxy, endpoint discovery, automated security tests &amp; full reports.</p><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #E8F0F9; border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; font-size: 13px; color: #2C3E50; line-height: 1.5;">▸ Cut manual effort + standardized reporting</div><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Python</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Node.js</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Burp Suite</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">API Security</span>
+      </div></div>
+      <!-- Enterprise VAPT -->
+      <div class="card-hover" style="background: white; border-radius: 20px; border: 1px solid #DDE5EC; padding: 24px; display: flex; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #6B7C8F;">PRJ-05</span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #E8F0F9; color: #1E5BA8; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 30px;">Security</span></div><h3 style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; color: #0E1B2C;"><span class="proj-name">Enterprise VAPT<span class="proj-popup"><span class="pop-label">Description</span>Vulnerability assessment and penetration testing across 5+ enterprise web applications and APIs — uncovering OWASP Top 10 issues, auth flaws, misconfigurations, and business logic vulnerabilities, each documented with CVSS scoring and remediation guidance.<span class="pop-gap"></span><span class="pop-label">Impact</span>Strengthened client security posture with risk-prioritized, audit-ready findings.</span></span></h3><p style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 400; color: #3D4F63; line-height: 1.55; margin: 0 0 14px;">Pentesting 5+ enterprise web apps — OWASP issues, auth flaws, business logic, audit-ready reports.</p><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #E8F0F9; border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; font-size: 13px; color: #2C3E50; line-height: 1.5;">▸ Strengthened security posture with risk-prioritized findings</div><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Burp Suite</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">OWASP Top 10</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">CVSS</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">API Security</span>
+      </div></div>
+      <!-- CentraRez GRC -->
+      <div class="card-hover" style="background: white; border-radius: 20px; border: 1px solid #DDE5EC; padding: 24px; display: flex; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #6B7C8F;">PRJ-04</span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #E9F6EE; color: #15803D; font-weight: 700; padding: 4px 10px; border-radius: 30px; font-size: 10px;">GRC</span></div><h3 style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; color: #0E1B2C;"><span class="proj-name">CentraRez GRC<span class="proj-popup"><span class="pop-label">Description</span>Enterprise GRC platform covering compliance management, risk registers, audits with full audit trails, evidence repositories, incident management, and configurable approval workflows across multiple frameworks. Led product engineering and feature design.<span class="pop-gap"></span><span class="pop-label">Impact</span>Centralized audits and evidence management into one streamlined platform.</span></span></h3><p style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 400; color: #3D4F63; line-height: 1.55; margin: 0 0 14px;">Enterprise platform: compliance management, risk registers, audit trails, and workflows across frameworks.</p><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #E8F0F9; border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; font-size: 13px; color: #2C3E50; line-height: 1.5;">▸ Centralized audits &amp; evidence management</div><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">React</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Express.js</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Risk Management</span>
+      </div></div>
+      <!-- AuditAI -->
+      <div class="card-hover" style="background: white; border-radius: 20px; border: 1px solid #DDE5EC; padding: 24px; display: flex; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #6B7C8F;">PRJ-03</span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #FDF3E3; color: #B45309; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 30px;">AI x Compliance</span></div><h3 style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; color: #0E1B2C;"><span class="proj-name">AuditAI<span class="proj-popup"><span class="pop-label">Description</span>AI audit assistant that transcribes live audit meetings, runs semantic search across compliance evidence repositories, and surfaces relevant documents with page-level references — in real time, during the audit session itself.<span class="pop-gap"></span><span class="pop-label">Impact</span>Dramatically faster evidence discovery during certification audits.</span></span></h3><p style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 400; color: #3D4F63; line-height: 1.55; margin: 0 0 14px;">AI audit assistant: transcribes meetings, semantic search across evidence, real-time doc references.</p><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #E8F0F9; border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; font-size: 13px; color: #2C3E50; line-height: 1.5;">▸ Faster evidence discovery during audits</div><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Python</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">LLMs</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Vector Search</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Speech-to-Text</span>
+      </div></div>
+      <!-- PhishSim -->
+      <div class="card-hover" style="background: white; border-radius: 20px; border: 1px solid #DDE5EC; padding: 24px; display: flex; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #6B7C8F;">PRJ-02</span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #FEF0E7; color: #C2410C; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 30px;">Awareness</span></div><h3 style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; color: #0E1B2C;"><span class="proj-name">PhishSim<span class="proj-popup"><span class="pop-label">Description</span>Internal phishing simulation platform for measuring employee resilience — campaign management, user segmentation, engagement tracking, and behavioral analytics with detailed reporting per department and campaign.<span class="pop-gap"></span><span class="pop-label">Impact</span>Turned phishing awareness into measurable, trackable training metrics.</span></span></h3><p style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 400; color: #3D4F63; line-height: 1.55; margin: 0 0 14px;">Internal phishing simulation platform — campaign management, user segmentation, engagement tracking &amp; behavioral analytics.</p><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #E8F0F9; border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; font-size: 13px; color: #2C3E50; line-height: 1.5;">▸ Turned awareness into measurable training metrics</div><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Python</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Email Security</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Analytics</span>
+      </div></div>
+      <!-- DocAI -->
+      <div class="card-hover" style="background: white; border-radius: 20px; border: 1px solid #DDE5EC; padding: 24px; display: flex; flex-direction: column;"><div style="display: flex; justify-content: space-between; align-items: center;"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #6B7C8F;">PRJ-01</span><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #FDF3E3; color: #B45309; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 30px;">AI Automation</span></div><h3 style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; margin: 12px 0 8px; color: #0E1B2C;"><span class="proj-name">DocAI<span class="proj-popup"><span class="pop-label">Description</span>Intelligent document processing platform for a US real-estate client — extracts structured data from property documents across all 50 states using OCR, LLMs, and business-rule validation, handling each state's unique templates through one unified pipeline.<span class="pop-gap"></span><span class="pop-label">Impact</span>Replaced manual document review with scalable, auditable automation.</span></span></h3><p style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 400; color: #3D4F63; line-height: 1.55; margin: 0 0 14px;">Intelligent document processing for a US real-estate client — OCR + LLMs extract structured data across all 50 states via one unified pipeline.</p><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background: #E8F0F9; border-radius: 12px; padding: 10px 12px; margin: 0 0 14px; font-size: 13px; color: #2C3E50; line-height: 1.5;">▸ Replaced manual review with scalable, auditable automation</div><div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Python</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">LLMs</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">OCR</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; color: #3D4F63; background: #F6F8FA; border: 1px solid #DDE5EC; border-radius: 16px; padding: 4px 12px;">Prompt Engineering</span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- SKILLS section (clean tabular style) -->
+  <section id="skills" class="section-fade" style="margin-bottom: 80px;">
+    <div style="margin-bottom: 32px;"><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #1E5BA8; font-weight: 600;">§ 04 — Technical toolkit</span><h2 style="font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #0E1B2C; margin-top: 6px;">Skills & Tools</h2></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px;">
+      <div style="background: white; border-radius: 18px; border: 1px solid #DDE5EC; padding: 18px;"><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #0E1B2C; margin-bottom: 14px;">Security</div><div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">VAPT</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">Burp Suite</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">OWASP Top 10</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">API Security</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">Threat Modeling</span>
+      </div></div>
+      <div style="background: white; border-radius: 18px; border: 1px solid #DDE5EC; padding: 18px;"><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #0E1B2C; margin-bottom: 14px;">Engineering</div><div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">Python</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">JavaScript/React</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">Node.js</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">SQL</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">IoT</span>
+      </div></div>
+      <div style="background: white; border-radius: 18px; border: 1px solid #DDE5EC; padding: 18px;"><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #0E1B2C; margin-bottom: 14px;">AI &amp; Automation</div><div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">Prompt Engineering</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">LLM Integration</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">LangChain</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">RAG</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">n8n</span>
+      </div></div>
+      <div style="background: white; border-radius: 18px; border: 1px solid #DDE5EC; padding: 18px;"><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #0E1B2C; margin-bottom: 14px;">Compliance</div><div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">ISO 27001</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">SOC 2</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">NIST</span>
+        <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #F6F8FA; border-radius: 16px; padding: 4px 12px; border: 1px solid #DDE5EC; font-size: 10px; color: #3D4F63;">CIS Controls</span>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS section -->
+  <section id="achievements" class="section-fade" style="margin-bottom: 70px;">
+    <div style="margin-bottom: 28px;">
+      <span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #1E5BA8; font-weight: 600;">§ 05 — Validation & impact</span>
+      <h2 style="font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #0E1B2C; margin-top: 6px;">Certifications</h2>
+    </div>
+    <div style="margin-bottom: 36px;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+        <div style="background: white; border-radius: 18px; border: 1px solid #DDE5EC; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;"><div><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #0E1B2C; line-height: 1.35;">CC – Certified in Cybersecurity</div><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 12px; color: #5F6E82; margin-top: 4px;">ISC2 · 2026</div></div><span style="flex-shrink: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #E9F6EE; color: #15803D; padding: 3px 10px; border-radius: 40px; font-size: 10px;">Earned</span></div>
+        <div style="background: white; border-radius: 18px; border: 1px solid #DDE5EC; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;"><div><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #0E1B2C; line-height: 1.35;">Introduction to Cybersecurity</div><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 12px; color: #5F6E82; margin-top: 4px;">Cisco Networking Academy · 2026</div></div><span style="flex-shrink: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #E9F6EE; color: #15803D; padding: 3px 10px; border-radius: 40px; font-size: 10px;">Earned</span></div>
+        <div style="background: white; border-radius: 18px; border: 1px solid #DDE5EC; padding: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px;"><div><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 700; color: #0E1B2C; line-height: 1.35;">Digital Personal Data Protection Act, 2023</div><div style="font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; font-size: 12px; color: #5F6E82; margin-top: 4px;">DPDPA.com · 2026</div></div><span style="flex-shrink: 0; font-family: 'IBM Plex Mono', ui-monospace, monospace; background: #E9F6EE; color: #15803D; padding: 3px 10px; border-radius: 40px; font-size: 10px;">Earned</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="border-top: 1px solid #DDE5EC; background: white; padding: 28px 0;">
+  <div style="max-width: 1120px; margin: 0 auto; padding: 0 28px; display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
+    <div><span style="font-weight: 600;">Kashish Sablok</span><div style="font-size: 12px; color: #6B7C8F;">Software Engineer · Security & AI · Pune, India</div></div>
+    <div style="display: flex; gap: 14px;"><a href="mailto:kashishsablok29@gmail.com" class="contact-btn">Email ↗</a><a href="https://www.linkedin.com/in/kashish-sablok-3247a0291/" class="contact-btn" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+  </div>
+</footer>
+
+<script>
+  // smooth anchor offset
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // theme (dark / light) toggle
+  (function () {
+    const toggle = document.getElementById('themeToggle');
+    const apply = (mode) => {
+      const dark = mode === 'dark';
+      document.body.classList.toggle('dark', dark);
+      if (toggle) toggle.textContent = dark ? '☀️' : '🌙';
+    };
+    let saved = 'light';
+    try { saved = localStorage.getItem('theme') || 'light'; } catch (e) {}
+    apply(saved);
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+        apply(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    }
+  })();
+</script>
+</body>
+</html>
